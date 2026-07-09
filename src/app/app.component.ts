@@ -132,8 +132,8 @@ export class AppComponent {
    * will update automatically once you toggle the property.
    */
   toggleTheme(): void {
-    // TODO: implement me!
-    // Step 1 – flip this.isLightMode to its opposite value (use the ! operator)
+    // Flip between light and dark mode.
+    this.isLightMode = !this.isLightMode;
   }
 
   /**
@@ -146,10 +146,11 @@ export class AppComponent {
    * Remember to handle the edge case where the display is '0'.
    */
   pressToggleSign(): void {
-    // TODO: implement me!
-    // Step 1 – convert this.display to a number
-    // Step 2 – multiply by -1
-    // Step 3 – assign the result back to this.display (as a string)
+    // Convert the display to a number and flip its sign.
+    const value = parseFloat(this.display) * -1;
+
+    // Avoid showing "-0"; keep a plain '0' instead.
+    this.display = value === 0 ? '0' : value.toString();
   }
 
   /**
@@ -161,10 +162,9 @@ export class AppComponent {
    * Hint: divide the current display value by 100, then update this.display.
    */
   pressPercent(): void {
-    // TODO: implement me!
-    // Step 1 – convert this.display to a number
-    // Step 2 – divide by 100
-    // Step 3 – assign the result back to this.display (as a string)
+    // Convert the display to a number and turn it into a percentage.
+    const value = parseFloat(this.display) / 100;
+    this.display = value.toString();
   }
 
 
